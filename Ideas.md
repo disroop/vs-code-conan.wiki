@@ -34,5 +34,7 @@ Select a package and build all project dependencies that:
 Implement DMPT in python.
 By using the cli or maybe later using the python API
 
+https://github.com/conan-io/conan/blob/develop/conans/client/conan_api.py
+
 Vs-code-extension: add an integration to dmpt. The vs-code- extension shall just be the glorified dmpt and conan cli runner. (What an IDE actualy is)
 
