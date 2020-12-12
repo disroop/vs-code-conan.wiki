@@ -8,6 +8,7 @@ Those packages also need external packages like gtest.
 2. Tell/Configure DMPT with which profiles I want the project to get built
 3. define the project version to be built Example ".../1.2.3@disroop/development"
 4.1 Then run "dmpt install" for local dev
+
 4.1.1 now dmpt has created a conan workspace so I can use any IDE with a cmake integration.
 
 4.2 Or "dmpt create" for clean ci builds.
