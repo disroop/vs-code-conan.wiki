@@ -30,5 +30,8 @@ Select a package and build all project dependencies that:
 - depend on this package inkcluding transitive deps.
 - this package depends on including transitive deps.
 
+Implement DMPT in python.
+By using the cli or maybe later using the python API
 
+Vs-code-extension: add a integration to dmpt. The vs-code- extension shall just be the glorified dmpt and conan cli runner. (What an IDE actualy is)
 
