@@ -1,10 +1,27 @@
-Disroop Multi Package Tool
+##Disroop Multi Package Tool
 
-Lets assume we have a project which contains multiple packages A,B,C,D,E,F.
+Let's assume we have a project which contains multiple recipes C1, C2, C3, C4 and multiple profiles P1, P2.
+A specific example would be a recipe, App, Hal, stm32wb55-hal, linux-hal and the conan profiles, clang-linux-x86, and gcc-arm. I will use this more specific example as an illustrative example. But it should easily be generalizable for other use cases.
 
-Those packages also need external packages like gtest.
+#case clang-linux-x86
+The App uses the Hal package, which is a header only package, the linux-hal package is a linux implementation for the hal API and uses the hal package
+Dependency tree: App-> Hal <- linux-hal
+The project also need external pacakges like gtest which is use to run test in profile clang-linux-x86.
 
-1. I would like to pass this project to the Disroop Multi Package Tool (DMPT)
+Build: build all packages with the clang-linux-x86 profile
+
+#case gcc-arm
+The App still uses the Hal package. The stm32wb55 package is an arm specific implementation for a certain hardware. In this example an stm32wb55 cpu.
+Dependency tree: App-> Hal <- stm32wb55-hal
+Build: build all packages with the gcc-arm profile which contains all compiler 
+
+Goal: I want to have a similar comfortable work experience as I am used in for example a Maven Multi Module Project .
+That mean I want to
+
+Here is the Idea. 
+I created a tool named Disroop Multi Package Tool (DMPT). Let's assume ist a pip package.
+
+1. I would like to pass this project to the Disroop Multi Package Tool (DMPT) with a Dmpt-Configuration.
 2. Tell/Configure DMPT with which profiles I want the project to get built
 3. define the project version to be built Example ".../1.2.3@disroop/development"
 4.1 Then run "dmpt install" for local dev
