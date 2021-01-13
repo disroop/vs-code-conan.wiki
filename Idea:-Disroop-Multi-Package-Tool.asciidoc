@@ -21,6 +21,7 @@ Build: build all packages with the gcc-arm profile which contains all compiler f
 
 Goal: I want to have a similar comfortable work experience as I am used in other ecosystem. For example a Maven Multi-Module Project.
 
+## Idea
 
 Here is the Idea.
 
