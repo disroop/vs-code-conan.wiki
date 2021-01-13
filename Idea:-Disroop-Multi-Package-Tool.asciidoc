@@ -22,22 +22,33 @@ Build: build all packages with the gcc-arm profile which contains all compiler f
 Goal: I want to have a similar comfortable work experience as I am used in other ecosystem. For example a Maven Multi-Module Project.
 
 
-Here is the Idea. 
+Here is the Idea.
+
 I create tool named Disroop Multi Package Tool (DMPT). Let's assume is a pip package. Or recomend me a other solution.
 
 1. I would like to pass this project to the Disroop Multi Package Tool (DMPT) with a "DMPT-Configuration".
+
 2. Tell/Configure DMPT with which profiles I want the project to get built
+
 3. Define the project version to be built Example ".../1.2.3@disroop/development"
+
 4.1.1 now DMPT has created/generated a conan workspace so I can use any IDE with a cmake integration.
+
 4.2 Or i run DMPT create" for clean ci builds.
 
 
 DMPT internally does the following:
+
 - creates a dependency tree for each build profile and package with conan info. The vs-code-conan extension should just visualize this file which contains a dot graph.
+
 - find out which required dependencies belong to this project ( in this example A,B,C,D,E,F) and generate the needed conan ws files.
+
 - find out which required dependencies do not belong to this project (in this example gtest).
-- find out which of these dependencies must get built for the current profile. 
+
+- find out which of these dependencies must get built for the current profile.
+
 In dev mode generate a workspace file with editables. Which one will be root?
+
 - In build mode create a list which has a correct build order.
 
 Dev Mode in Detail:
@@ -45,11 +56,15 @@ Dev Mode in Detail:
 
 
 More Advanced Features:
+
 Select a package and build all project dependencies that:
+
 - depend on this package including transitive deps.
+
 - This package depends on including transitive deps.
 
 Implement DMPT in python.
+
 By using the cli or maybe later using the python API
 
 https://github.com/conan-io/conan/blob/develop/conans/client/conan_api.py
