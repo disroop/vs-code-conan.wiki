@@ -5,27 +5,31 @@ A specific example would be a project with conan recipes for , App, Hal, stm32wb
 
 ## case clang-linux-x86
 The App requires the Hal package, which is a header-only package, the linux-hal package is a linux implementation for the hal API and requires the hal package
+
 Dependency tree: App-> Hal <- linux-hal
+
 The project also needs external packages like gtest which is required to run the unittests.
 
 Build: build all packages with the clang-linux-x86 profile
 
 ## case gcc-arm
 The App still requires the Hal package. The stm32wb55 package is an ARM specific implementation for a specific hardware. In this example an stm32wb55 cpu.
-Dependency tree: App-> Hal <- stm32wb55-hal
-Build: build all packages with the gcc-arm profile which contains all compiler 
 
-Goal: I want to have a similar comfortable work experience as I am used in other ecosystem. For example a Maven Multi Module Project.
+Dependency tree: App-> Hal <- stm32wb55-hal
+
+Build: build all packages with the gcc-arm profile which contains all compiler flags
+
+Goal: I want to have a similar comfortable work experience as I am used in other ecosystem. For example a Maven Multi-Module Project.
 
 
 Here is the Idea. 
-I create tool named Disroop Multi Package Tool (DMPT). Let's assume is a pip package. 
+I create tool named Disroop Multi Package Tool (DMPT). Let's assume is a pip package. Or recomend me a other solution.
 
-1. I would like to pass this project to the Disroop Multi Package Tool (DMPT) with a Dmpt-Configuration.
+1. I would like to pass this project to the Disroop Multi Package Tool (DMPT) with a "DMPT-Configuration".
 2. Tell/Configure DMPT with which profiles I want the project to get built
 3. Define the project version to be built Example ".../1.2.3@disroop/development"
-4.1.1 now dmpt has created a conan workspace so I can use any IDE with a cmake integration.
-4.2 Or "dmpt create" for clean ci builds.
+4.1.1 now DMPT has created/generated a conan workspace so I can use any IDE with a cmake integration.
+4.2 Or i run DMPT create" for clean ci builds.
 
 
 DMPT internally does the following:
