@@ -1,16 +1,16 @@
-##Disroop Multi Package Tool
+## Disroop Multi Package Tool
 
 Let's assume we have a project which contains multiple conan recipes C1, C2, C3, C4 and multiple profiles P1, P2.
 A specific example would be a project with conan recipes for , App, Hal, stm32wb55-hal, linux-hal and the conan profiles, clang-linux-x86, and gcc-arm. I will use this more specific example as an illustrative example. But it should easily be generalizable for other use cases.
 
-#case clang-linux-x86
+# case clang-linux-x86
 The App requires the Hal package, which is a header-only package, the linux-hal package is a linux implementation for the hal API and requires the hal package
 Dependency tree: App-> Hal <- linux-hal
 The project also needs external packages like gtest which is required to run the unittests.
 
 Build: build all packages with the clang-linux-x86 profile
 
-#case gcc-arm
+# case gcc-arm
 The App still requires the Hal package. The stm32wb55 package is an ARM specific implementation for a specific hardware. In this example an stm32wb55 cpu.
 Dependency tree: App-> Hal <- stm32wb55-hal
 Build: build all packages with the gcc-arm profile which contains all compiler 
